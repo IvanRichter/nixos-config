@@ -17,6 +17,7 @@
 
   den.aspects.desktop.nixos =
     {
+      config,
       pkgs,
       ...
     }:
@@ -27,6 +28,11 @@
       boot.kernelPackages = pkgs.linuxPackages_latest;
 
       console.keyMap = "us";
+
+      # Orca remote server
+      networking.firewall.interfaces.${config.services.tailscale.interfaceName}.allowedTCPPorts = [
+        6768
+      ];
 
       # Desktop tuning
       services.system76-scheduler = {
