@@ -78,7 +78,7 @@ in
           ], { timeout: 3000, maxBuffer: 1024 }, (error, output) => {
             if (closed) return;
             const temperature = Number(output.trim());
-            if (error || !/^\d+$/.test(output.trim()) || temperature > 125) {
+            if (error || !/^\d+(?:\.\d+)?$/.test(output.trim()) || temperature > 125) {
               closed = true;
               h.log_err("GPU temperature monitoring failed, stopping mining");
               exit(1);
