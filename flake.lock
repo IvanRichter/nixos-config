@@ -40,11 +40,11 @@
     "avoid-ai-writing": {
       "flake": false,
       "locked": {
-        "lastModified": 1795935531,
-        "narHash": "sha256-AL/496u7YgoDyEXrYbBZZ/ktyaEyxk+F7NoFnkD8Pjs=",
+        "lastModified": 1795938243,
+        "narHash": "sha256-xoyVNI8UEPcwhsNNtMpb1GGT9Ry77RCbi0WmBavPSwY=",
         "owner": "conorbronsdon",
         "repo": "avoid-ai-writing",
-        "rev": "039bf92030496b37a595e613e31ba3d233c2cd88",
+        "rev": "cb2435db8eac2cde6688d0fdc8653a9282830ad4",
         "type": "github"
       },
       "original": {

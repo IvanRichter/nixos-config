@@ -19,12 +19,12 @@ in
 {
   mo-miner = dpcpp.stdenv.mkDerivation {
     pname = "mo-miner";
-    version = "0.9.6";
+    version = "0.9.7";
     src = prev.fetchFromGitHub {
       owner = "MoneroOcean";
       repo = "mo-miner";
-      tag = "v0.9.6";
-      hash = "sha256-9hrL6JBIMR9Q0XbpP9n/OcErOquCARBFMRN1dzZsbjQ=";
+      tag = "v0.9.7";
+      hash = "sha256-D6U9y4xfrtInLaor5JwidqFpHSUlumOQY8oFwjw52Eo=";
     };
     nativeBuildInputs = [
       dpcpp.baseLlvm.bintools
