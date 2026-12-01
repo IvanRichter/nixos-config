@@ -11,8 +11,8 @@
   den.default = {
     includes = [ den.batteries.hostname ];
 
-    nixos.system.stateVersion = "26.11";
-    homeManager.home.stateVersion = "26.11";
+    nixos.system.stateVersion = "27.05";
+    homeManager.home.stateVersion = "27.05";
   };
 
   den.schema.user.classes = lib.mkDefault [ "homeManager" ];
