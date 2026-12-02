@@ -50,6 +50,24 @@
         swayosdClient = "${config.services.swayosd.package}/bin/swayosd-client";
         vicinae = lib.getExe config.programs.vicinae.package;
         wleave = lib.getExe config.programs.wleave.package;
+        yazi = lib.getExe config.programs.yazi.finalPackage;
+        yaziToggle = lib.getExe (
+          pkgs.writeShellApplication {
+            name = "yazi-toggle";
+            runtimeInputs = [
+              pkgs.jaq
+              pkgs.niri
+            ];
+            text = ''
+              id=$(niri msg --json windows | jaq -r 'first(.[] | select(.app_id == "yazi")) | .id')
+              if [[ -n $id ]]; then
+                niri msg action close-window --id "$id"
+              else
+                exec ${kitty} --class yazi ${yazi}
+              fi
+            '';
+          }
+        );
 
         workspaceBinds = lib.concatMapStrings (n: ''
           Mod+${n} { focus-workspace ${n}; }
@@ -162,10 +180,18 @@
               default-window-height { fixed 560; }
           }
 
+          window-rule {
+              match app-id="^yazi$"
+              open-floating true
+              default-column-width { proportion 0.6; }
+              default-window-height { proportion 0.7; }
+          }
+
           binds {
               Mod+Shift+Slash { show-hotkey-overlay; }
 
               Mod+T hotkey-overlay-title="Open a Terminal: kitty" { spawn "${kitty}"; }
+              Mod+E hotkey-overlay-title="Toggle the File Manager: Yazi" { spawn "${yaziToggle}"; }
               Mod+D hotkey-overlay-title="Run an Application: Vicinae" { spawn "${vicinae}" "toggle"; }
               Super+Alt+L hotkey-overlay-title="Lock the Screen: swaylock" { spawn "${swaylock}"; }
               Mod+Shift+N hotkey-overlay-title="Notifications: swaync" { spawn "${swayncClient}" "-t" "-sw"; }

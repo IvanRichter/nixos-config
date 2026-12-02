@@ -24,6 +24,7 @@
         # File/system utilities
         lsof
         file
+        exiftool
         usbutils
         evtest
         ripgrep
