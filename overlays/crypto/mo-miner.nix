@@ -19,12 +19,12 @@ in
 {
   mo-miner = dpcpp.stdenv.mkDerivation {
     pname = "mo-miner";
-    version = "0.9.7";
+    version = "0.9.8";
     src = prev.fetchFromGitHub {
       owner = "MoneroOcean";
       repo = "mo-miner";
-      tag = "v0.9.7";
-      hash = "sha256-D6U9y4xfrtInLaor5JwidqFpHSUlumOQY8oFwjw52Eo=";
+      tag = "v0.9.8";
+      hash = "sha256-1hCbDIrUtW51rIrsgA5KF64rss5oIvvNmhlkj8LLkTE=";
     };
     nativeBuildInputs = [
       dpcpp.baseLlvm.bintools
@@ -116,11 +116,11 @@ in
       __attribute__((constructor)) static void train_pearl_proofs() {
         if (!std::getenv("MOM_PGO_TRAIN")) return;
         uint8_t header[76] = {}, key[32];
-        derive_key(header, 4096, 256, key);
+        mom_pearlhash::derive_key(header, 4096, 256, key);
         for (uint32_t seed : {0U, 1U, 42U}) {
           uint32_t adjustment_factor;
-          const auto proof = build_plain_proof(seed, 65536, 65536, 4096, 256, key, 16, 32,
-                                               &adjustment_factor);
+          const auto proof = mom_pearlhash::build_plain_proof(seed, 65536, 65536, 4096, 256, key,
+                                                              16, 32, &adjustment_factor);
           std::puts(proof.c_str());
         }
       }
@@ -129,10 +129,8 @@ in
       # Fix feature selection for Zen 5 and exclude MSR access
       ${uutils}/bin/cat >scripts/cpu-feature.sh <<'EOF'
       #!/usr/bin/env bash
-      case "$1" in
-        x86_64|aes|sse2|ssse3|sse4_1|avx2|avx512f|vaes) exit 0 ;;
-        *) exit 1 ;;
-      esac
+      [[ ''${2:-x64} == x64 ]] || exit 0
+      echo "-DHAVE_AVX512F -DHAVE_AVX2 -DXMRIG_FEATURE_AVX2 -DXMRIG_FEATURE_SSE4_1 -DHAVE_SSSE3 -DHAVE_SSE2 -DHAVE_VAES"
       EOF
       substituteInPlace pool/connection.js \
         --replace-fail 'rejectUnauthorized: pool.tls_verify === true' \
