@@ -1,17 +1,17 @@
 _final: prev:
 let
   pname = "orca-ide";
-  version = "1.4.286";
+  version = "1.4.292";
 
   asset =
     {
       aarch64-linux = {
         name = "orca-linux-arm64.AppImage";
-        hash = "sha256-w24ssDlIcl4Ksrd/7dG6J+i9rXV7NhSBtAgw8ShdZ3E=";
+        hash = "sha256-FJOAaqhifSC2n0Jl3jm3lO/rvyav8Fn159ZsuRmguR8=";
       };
       x86_64-linux = {
         name = "orca-linux.AppImage";
-        hash = "sha256-PpQOQw0RJj+NVXCsPIT5Q0A8fTy91Ojl4A0rIHYHfX8=";
+        hash = "sha256-Y06anKxsVhZctw6qwUUjsTgtGzDSlCgYoYpeDKDnqRU=";
       };
     }
     .${prev.stdenv.hostPlatform.system};
