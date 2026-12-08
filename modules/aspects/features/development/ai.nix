@@ -158,6 +158,9 @@
     {
       programs.codex.skills = skills;
       programs.claude-code.skills = skills;
+      home.file = lib.mapAttrs' (
+        name: source: lib.nameValuePair ".grok/skills/${name}" { inherit source; }
+      ) skills;
       programs.pi-coding-agent.enable = true;
 
       programs.mcp = {

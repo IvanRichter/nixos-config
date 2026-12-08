@@ -21,6 +21,7 @@
       ai
       claude
       codex
+      grok
       orca
       cli
       comms
