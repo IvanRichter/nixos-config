@@ -71,7 +71,7 @@ prev.lib.optionalAttrs prev.stdenv.hostPlatform.isLinux {
 
   tabularis-sqlserver-plugin = prev.stdenvNoCC.mkDerivation (finalAttrs: {
     pname = "tabularis-sqlserver-plugin";
-    version = "1.0.2";
+    version = "1.0.3";
 
     src =
       let
@@ -79,11 +79,11 @@ prev.lib.optionalAttrs prev.stdenv.hostPlatform.isLinux {
           {
             aarch64-linux = {
               arch = "arm64";
-              hash = "sha256-TMzY8Azf0yIDIlRfHirg6WevHByDz8RTehElnsoGyjQ=";
+              hash = "sha256-GTk71Bw2Zjnb+yhFRnq8uP4+NcUwtJIfM7BKdbx8LMw=";
             };
             x86_64-linux = {
               arch = "x64";
-              hash = "sha256-p+eYnGHbLSIiKQ00ryvhsHMTJpahWAtA7RHjJ6X6S2o=";
+              hash = "sha256-CTJTcF67rSM9EB/c4QHaITXkhI4n8ZfTascxE4hjNZY=";
             };
           }
           .${prev.stdenv.hostPlatform.system};
