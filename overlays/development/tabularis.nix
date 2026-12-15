@@ -55,6 +55,8 @@ prev.lib.optionalAttrs prev.stdenv.hostPlatform.isLinux {
   tabularis = prev.tabularis.overrideAttrs (
     finalAttrs: old: {
       postPatch = (old.postPatch or "") + enableNativeTls;
+      # Theme tests share a global lock and fail at random when cargo runs them in parallel
+      dontUseCargoParallelTests = true;
       cargoHash = "sha256-3i7iz3LzBbLZSN27tUIHya0myuYuiI1F5IN6tWP51/o=";
       cargoDeps = prev.rustPlatform.fetchCargoVendor {
         inherit (finalAttrs)
