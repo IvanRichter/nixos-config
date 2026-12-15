@@ -31,12 +31,7 @@
         "nvidia_drm"
       ];
 
-      # VAAPI on NVIDIA
-      environment.sessionVariables = {
-        LIBVA_DRIVER_NAME = "nvidia";
-        __GLX_VENDOR_LIBRARY_NAME = "nvidia";
-        NVD_BACKEND = "direct";
-      };
+      environment.sessionVariables.__GLX_VENDOR_LIBRARY_NAME = "nvidia";
 
       # Kernel switches for DRM and suspend
       boot.kernelParams = [
