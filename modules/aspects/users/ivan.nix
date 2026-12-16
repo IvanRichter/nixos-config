@@ -49,6 +49,7 @@
           templates = "${home}/templates";
           videos = "${home}/videos";
           extraConfig = {
+            AGENTS = "${home}/.agents";
             ANRIKU = "${home}/anriku";
             NIXOS = "${home}/nixos-config";
             WORK = "${home}/work";
