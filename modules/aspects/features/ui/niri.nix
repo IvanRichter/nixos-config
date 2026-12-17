@@ -281,6 +281,9 @@
               Mod+Ctrl+Shift+WheelScrollDown { move-column-right; }
               Mod+Ctrl+Shift+WheelScrollUp { move-column-left; }
 
+              MouseForward { focus-column-or-monitor-left; }
+              MouseBack { focus-column-or-monitor-right; }
+
               ${workspaceBinds}
 
               Mod+BracketLeft { consume-or-expel-window-left; }
