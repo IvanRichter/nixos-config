@@ -3,7 +3,7 @@ final: prev: {
     pkl = (prev.vscode-extensions.pkl or { }) // {
       pkl-vscode =
         let
-          version = "0.25.1";
+          version = "0.25.2";
           javaPath = "${final.temurin-jre-bin-25}/bin/java";
           pklPath = "${final.pkl}/bin/pkl";
         in
@@ -12,7 +12,7 @@ final: prev: {
           inherit version;
           src = final.fetchurl {
             url = "https://github.com/apple/pkl-vscode/releases/download/${version}/pkl-vscode-${version}.vsix";
-            hash = "sha256-1I3BKbUbYQ0t4xor0RzFr7BHWwMWmiLl4lmsgeUOtd0=";
+            hash = "sha256-62yX5OnWGOKu1BVqg/jzHxlxpLPVoHxKoMm+a36Ih1o=";
           };
           vscodeExtPublisher = "Pkl";
           vscodeExtName = "pkl-vscode";
