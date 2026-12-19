@@ -12,6 +12,7 @@
           glaxnimate
           drawio
           upscaler
+          upscayl-ncnn
           loupe
           darktable
           digikam
