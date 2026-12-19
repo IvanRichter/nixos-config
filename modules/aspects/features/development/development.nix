@@ -44,6 +44,10 @@
           (python3.withPackages (pythonPackages: [
             pythonPackages.ipykernel
             pythonPackages.bigframes
+            pythonPackages.imagehash
+            pythonPackages.numpy
+            pythonPackages.pillow
+            pythonPackages.pillow-jxl-plugin
           ]))
 
           # Build tools & compilers
