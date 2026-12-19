@@ -6,12 +6,13 @@ let
     feedback.enabled = false;
     check_for_update_on_startup = false;
     model_reasoning_effort = "max";
-    personality = "pragmatic";
+    plan_mode_reasoning_effort = "max";
     service_tier = "default";
+    web_search = "live";
 
     features = {
-      multi_agent = true;
       memories = true;
+      multi_agent_v2 = true;
     };
 
     memories = {
