@@ -1,6 +1,11 @@
 { den, ... }:
 
 {
+  den.users.ivan.hosts = [
+    "desktop"
+    "mbp-m2max"
+  ];
+
   den.aspects.ivan = {
     includes = [
       den.batteries.define-user

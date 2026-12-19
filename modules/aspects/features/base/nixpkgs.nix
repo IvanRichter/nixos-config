@@ -1,7 +1,18 @@
 { den, lib, ... }:
 
+let
+  overlay = lib.mkOptionType {
+    name = "nixpkgs-overlay";
+    description = "nixpkgs overlay";
+    check = lib.isFunction;
+    merge = lib.mergeOneOption;
+  };
+in
 {
-  den.quirks.nixpkgs-overlays.description = "Package overlays contributed by enabled aspects";
+  den.attributes.nixpkgs-overlays = {
+    description = "Package overlays contributed by enabled aspects";
+    type = lib.types.attrsOf overlay;
+  };
 
   den.default.includes = [ den.aspects.nixpkgs ];
 
@@ -35,11 +46,14 @@
     };
 
   # Expose user overlays to hosts sharing their package set
-  den.policies.project-user-overlays =
-    { user, host, ... }:
-    lib.optionals (host.sharedHomePkgs or false) [
-      (den.lib.policy.pipe.from "nixpkgs-overlays" [ den.lib.policy.pipe.expose ])
-    ];
-
-  den.schema.user.includes = [ den.policies.project-user-overlays ];
+  den.schema.host.includes = [
+    (
+      { host, ... }:
+      {
+        includes = lib.optional host.sharedHomePkgs (
+          den.batteries.user-attributes { attributes = [ "nixpkgs-overlays" ]; }
+        );
+      }
+    )
+  ];
 }

@@ -27,15 +27,8 @@
     };
   };
 
-  den.hosts.x86_64-linux.desktop = {
-    hostName = "nixos";
-    users.ivan = { };
-  };
-
-  den.hosts.aarch64-linux.mbp-m2max = {
-    hostName = "mbp-nixos";
-    users.ivan = { };
-  };
+  den.hosts.x86_64-linux.desktop.hostName = "nixos";
+  den.hosts.aarch64-linux.mbp-m2max.hostName = "mbp-nixos";
 
   den.schema.hm-host.includes = [
     {
